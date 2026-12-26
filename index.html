@@ -1,103 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AeroIndex India - airfare price monitoring and CPI analytics prototype." />
-  <title>AeroIndex India | Airfare Price Intelligence</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <aside class="sidebar" id="sidebar">
-    <a class="brand" href="#"><span class="brand-mark">A</span><span>AeroIndex<small>INDIA</small></span></a>
-    <div class="side-label">WORKSPACE</div>
-    <nav>
-      <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
-      <a class="nav-link" href="#routes"><span>⌁</span> Route analytics</a>
-      <a class="nav-link" href="#trends"><span>↗</span> Price trends</a>
-      <a class="nav-link" href="#data"><span>▤</span> Fare records</a>
-    </nav>
-    <div class="side-label tools-label">TOOLS</div>
-    <nav>
-      <a class="nav-link" href="#methodology"><span>∑</span> Index methodology</a>
-      <a class="nav-link" href="#about"><span>ⓘ</span> About the project</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <div class="status-dot"></div>
-      <div><strong>Prototype environment</strong><small>Sample dataset · Offline demo</small></div>
-    </div>
-  </aside>
+"""Collect real fares via SerpApi (Google Flights). Needs env var SERPAPI_KEY. Standard library only."""
+import csv, json, os, sys, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
 
-  <main class="main">
-    <header class="topbar">
-      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
-      <div class="breadcrumb">India <span>/</span> Airfare intelligence</div>
-      <div class="top-actions"><div class="status-wrap"><button class="live-pill" id="statusPill" aria-expanded="false" aria-controls="statusPop"><i></i> DEMO DATA ▾</button><div class="status-pop" id="statusPop" hidden><strong>Data pipeline (simulated)</strong><dl><dt>Last snapshot</dt><dd>06:00 AM IST</dd><dt>Scrape success rate</dt><dd>98.4%</dd><dt>Outliers filtered</dt><dd>14 records via IQR</dd><dt>Base period</dt><dd>2024 = 100</dd></dl></div></div><div class="avatar">AI</div></div>
-    </header>
+ROUTES = ["MAA-DEL","BOM-BLR","DEL-CCU","BLR-HYD","MAA-BOM","DEL-BOM","HYD-MAA","CCU-BLR","PNQ-DEL","GOI-BOM"]
+WINDOWS = [1, 7, 15, 30]
+FIELDS = ["date","route","window","travel","airline","fare"]
 
-    <section class="page-wrap" id="overview">
-      <div class="page-heading">
-        <div><div class="eyebrow">CONSUMER PRICE INTELLIGENCE</div><h1>Airfare price overview</h1><p>Monitor domestic airfare movements across India's key aviation routes.</p></div>
-        <div class="heading-date"><span>REPORTING PERIOD</span><strong id="todayLabel">December 2026</strong></div>
-      </div>
+def search(key, origin, dest, travel):
+    q = dict(engine="google_flights", api_key=key, departure_id=origin, arrival_id=dest,
+             outbound_date=travel, type=2, stops=1, currency="INR", gl="in", hl="en")
+    with urllib.request.urlopen("https://serpapi.com/search.json?" + urllib.parse.urlencode(q), timeout=90) as r:
+        return json.load(r)
 
-      <div class="notice"><span class="notice-icon">i</span><div><strong>Demonstration dashboard</strong><p>All displayed fares and index values are illustrative sample data. This prototype does not collect live airline prices or publish an official CPI measure.</p></div><button id="dismissNotice" aria-label="Dismiss notice">×</button></div>
+def cheapest(result):
+    """Cheapest non-stop fare per airline."""
+    best = {}
+    for f in result.get("best_flights", []) + result.get("other_flights", []):
+        if len(f.get("flights", [])) == 1 and f.get("price"):
+            a = f["flights"][0]["airline"]
+            best[a] = min(f["price"], best.get(a, f["price"]))
+    return best
 
-      <div class="filter-row">
-        <div class="filter-title">Dashboard snapshot</div>
-        <div class="filters">
-          <label>Period <select id="periodSelect"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select></label>
-          <label>Route <select id="routeSelect"><option value="all">All routes</option></select></label>
-          <label>Airline <select id="airlineSelect"><option value="all">All airlines</option><option>IndiGo</option><option>Air India</option><option>Akasa Air</option><option>SpiceJet</option></select></label>
-          <label>Booking window <select id="windowSelect"><option value="all">All windows</option><option value="1">T+1 (Last minute)</option><option value="7">T+7 (Short notice)</option><option value="15">T+15 (Standard)</option><option value="30">T+30 (Early booking)</option></select></label>
-        </div>
-      </div>
+def main():
+    key = os.environ.get("SERPAPI_KEY") or sys.exit("Set SERPAPI_KEY first.")
+    now = datetime.now(timezone(timedelta(hours=5, minutes=30)))
+    today, new, ok = now.date(), [], 0
+    for route in ROUTES:
+        for w in WINDOWS:
+            travel = str(today + timedelta(days=w))
+            try:
+                found = cheapest(search(key, *route.split("-"), travel))
+                ok += bool(found)
+                new += [dict(zip(FIELDS, [str(today), route, w, travel, a, p])) for a, p in found.items()]
+            except Exception as e:
+                print(route, w, "failed:", type(e).__name__)
+    if not new:
+        sys.exit("No fares collected; existing data left unchanged.")
+    old = list(csv.DictReader(open("fares.csv"))) if os.path.exists("fares.csv") else []
+    seen = {(r["date"], r["route"], str(r["window"])) for r in new}
+    rows = [r for r in old if (r["date"], r["route"], r["window"]) not in seen] + new
+    with open("fares.csv", "w", newline="") as f:
+        w_ = csv.DictWriter(f, FIELDS); w_.writeheader(); w_.writerows(rows)
+    meta = dict(time=now.strftime("%d %b %Y, %I:%M %p IST"), attempted=len(ROUTES)*len(WINDOWS), ok=ok)
+    with open("data.js", "w") as f:
+        f.write("window.LIVE=" + json.dumps(dict(meta=meta, rows=rows)) + ";")
+    print(f"Saved {len(new)} fares from {ok} of {meta['attempted']} searches.")
 
-      <div class="stats-grid">
-        <article class="stat-card"><div class="stat-top"><span>Airfare price index</span><span class="stat-icon purple">∑</span></div><div class="stat-value" id="indexValue">118.6</div><div class="stat-foot"><span class="trend up" id="indexTrend"></span><span>over selected period</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Average observed fare</span><span class="stat-icon blue">₹</span></div><div class="stat-value" id="avgFare">₹5,840</div><div class="stat-foot"><span class="trend up" id="fareTrend"></span><span>over selected period</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Routes monitored</span><span class="stat-icon orange">⌁</span></div><div class="stat-value" id="routeCount">5</div><div class="stat-foot"><span class="neutral" id="routeShare"></span><span>sample routes</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Fare observations</span><span class="stat-icon green">▤</span></div><div class="stat-value" id="recordCount">1,248</div><div class="stat-foot"><span class="neutral" id="recordShare"></span><span>demo dataset</span></div></article>
-      </div>
-
-      <div class="content-grid" id="trends">
-        <section class="panel chart-panel">
-          <div class="panel-heading"><div><h2>Airfare index movement</h2><p id="chartSub"></p></div><button class="more-btn" id="chartInfo" title="About this chart">•••</button></div>
-          <div class="chart-legend"><span><i class="legend-line"></i> Airfare index</span><span class="legend-muted">Index points</span></div>
-          <div class="chart-wrap"><canvas id="indexChart" aria-label="Airfare index trend chart"></canvas></div>
-          <div class="chart-bottom" id="chartDates"></div>
-        </section>
-        <section class="panel insight-panel">
-          <div class="panel-heading"><div><h2>Quick insights</h2><p>Highlights from the sample data</p></div><span class="sparkle">✦</span></div>
-          <div class="insight"><div class="insight-symbol amber">↗</div><div><strong id="insightTitle"></strong><p id="insightIndex"></p></div></div>
-          <div class="insight"><div class="insight-symbol blue">⌁</div><div><strong>Highest sample fare</strong><p id="insightFare"></p></div></div>
-          <div class="insight"><div class="insight-symbol green">✓</div><div><strong>Comparable records matter</strong><p>Consistent travel dates, fare types and booking windows improve analysis.</p></div></div>
-          <button class="text-btn" id="methodBtn">Explore index methodology <span>→</span></button>
-        </section>
-      </div>
-
-      <section class="panel route-panel" id="routes">
-        <div class="panel-heading"><div><h2>Route performance</h2><p>Average sample fares across selected domestic routes</p></div><button class="outline-btn" id="exportRoutes">↓ Export CSV</button></div>
-        <div class="table-scroll"><table><thead><tr><th>ROUTE</th><th>AIRLINE COVERAGE</th><th>AVG. FARE</th><th>INDEX</th><th>CHANGE</th><th>STATUS</th></tr></thead><tbody id="routeTable"></tbody></table></div>
-      </section>
-
-      <section class="panel records-panel" id="data">
-        <div class="panel-heading"><div><h2>Recent fare observations</h2><p>Example records used in this prototype</p></div><button class="outline-btn" id="exportRecords">↓ Export CSV</button></div>
-        <div class="table-scroll"><table><thead><tr><th>OBSERVATION DATE</th><th>AIRLINE</th><th>ROUTE</th><th>TRAVEL DATE</th><th>OBSERVED FARE</th><th>SOURCE TYPE</th><th>FARE SPLIT</th></tr></thead><tbody id="recordTable"></tbody></table></div>
-      </section>
-
-      <section class="methodology" id="methodology">
-        <div><div class="eyebrow">HOW IT WORKS</div><h2>From fare observations to an index</h2><p>A consistent statistical workflow turns individual ticket observations into a comparable measure of airfare movement.</p></div>
-        <div class="method-steps"><div><b>01</b><strong>Collect</strong><span>Gather permitted fare observations with route, date, airline and fare attributes.</span></div><div><b>02</b><strong>Normalize</strong><span>Validate records and make fare components and booking conditions comparable.</span></div><div><b>03</b><strong>Weight & compare</strong><span>Apply a documented route basket and suitable statistical weights.</span></div><div><b>04</b><strong>Publish insights</strong><span>Track movements over time with transparent methodology and metadata.</span></div></div>
-      </section>
-      <footer id="about"><span>© 2026 AeroIndex India · SIH26056 prototype</span><span>Built for airfare price intelligence · Not an official government index</span></footer>
-    </section>
-  </main>
-  <dialog class="modal" id="modal" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" aria-label="Close">×</button></div><div id="modalBody"></div></dialog>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="app.js"></script>
-</body>
-</html>
+if __name__ == "__main__":
+    main()

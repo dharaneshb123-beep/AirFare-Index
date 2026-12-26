@@ -1,19 +1,104 @@
-*{box-sizing:border-box} :root{--navy:#101c35;--ink:#18243b;--muted:#7d899e;--line:#e8edf4;--bg:#f6f8fb;--blue:#4263eb;--green:#159b72} body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px} .sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:#111d36;color:#fff;padding:27px 17px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;font:800 19px Manrope,sans-serif;letter-spacing:-.7px;padding:0 9px 42px}.brand-mark{height:36px;width:36px;border-radius:11px;background:linear-gradient(135deg,#5e7bff,#304ac4);display:grid;place-items:center;font-size:19px}.brand small{display:block;color:#93a2c2;font:700 9px 'DM Sans';letter-spacing:2.4px;margin-top:2px}.side-label{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#7785a3;padding:0 12px 12px}.sidebar nav{display:grid;gap:5px}.nav-link{height:42px;padding:0 12px;display:flex;align-items:center;gap:13px;text-decoration:none;color:#aab6ce;border-radius:8px;font-size:13px;font-weight:500}.nav-link span{font-size:18px;width:17px;text-align:center}.nav-link.active,.nav-link:hover{background:#243453;color:#fff}.tools-label{margin-top:35px}.sidebar-bottom{margin-top:auto;border-top:1px solid #2b3852;padding:19px 7px 0;display:flex;gap:10px;align-items:center;font-size:11px}.sidebar-bottom strong,.sidebar-bottom small{display:block}.sidebar-bottom small{color:#8e9bb5;margin-top:4px;font-size:10px}.status-dot{width:8px;height:8px;background:#39c99b;border-radius:50%;box-shadow:0 0 0 4px #214b4a}.main{margin-left:244px;min-height:100vh}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px}.breadcrumb{color:#7b879b;font-size:12px}.breadcrumb span{padding:0 9px;color:#c0c8d5}.top-actions{display:flex;align-items:center;gap:18px}.live-pill{font-size:9px;font-weight:700;letter-spacing:1px;color:#47715f;background:#eaf7f1;padding:7px 10px;border-radius:20px}.live-pill i{display:inline-block;width:6px;height:6px;background:#23a878;border-radius:50%;margin-right:5px}.avatar{height:31px;width:31px;background:#e9edff;color:#425bd0;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700}.page-wrap{max-width:1440px;margin:auto;padding:34px 42px 25px}.page-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}.eyebrow{font-size:9px;letter-spacing:1.6px;font-weight:700;color:#6175c9;margin-bottom:9px}.page-heading h1{font:800 27px Manrope,sans-serif;letter-spacing:-1px;margin:0 0 7px}.page-heading p,.panel-heading p{color:var(--muted);margin:0;font-size:12px}.heading-date{text-align:right}.heading-date span{display:block;font-size:9px;letter-spacing:1.2px;color:#929db0;margin-bottom:6px}.heading-date strong{font:700 13px Manrope}.notice{background:#eef3ff;border:1px solid #dfe7ff;border-radius:9px;padding:12px 14px;display:flex;align-items:center;gap:11px;margin-bottom:24px;color:#3c4d80}.notice-icon{width:21px;height:21px;border-radius:50%;background:#dbe5ff;display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}.notice strong{font-size:11px}.notice p{margin:3px 0 0;font-size:10px;color:#65749a}.notice button{margin-left:auto;border:0;background:none;color:#7b89ac;font-size:20px;cursor:pointer}.filter-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.filter-title{font:700 13px Manrope}.filters{display:flex;gap:9px}.filters label{font-size:10px;color:#7d899e;display:flex;align-items:center;gap:7px}.filters select{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 25px 8px 9px;color:#39465c;font:500 10px 'DM Sans';outline:none}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:17px}.stat-card,.panel{background:#fff;border:1px solid var(--line);border-radius:10px}.stat-card{padding:17px 18px 15px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#7d899e;font-size:11px}.stat-icon{height:29px;width:29px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:16px}.purple{background:#f0edff;color:#7962d9}.blue{background:#eaf1ff;color:#4770dc}.orange{background:#fff2e6;color:#e18b40}.green{background:#e7f7f0;color:#1b9b71}.stat-value{font:800 25px Manrope,sans-serif;letter-spacing:-.8px;margin:12px 0 8px}.stat-foot{display:flex;align-items:center;gap:8px;font-size:9px;color:#9aa4b4}.trend{font-size:9px;font-weight:700;padding:4px 6px;border-radius:5px}.trend.up{color:#159b72;background:#e8f7f1}.neutral{color:#5369bd;background:#eef1ff;padding:4px 6px;border-radius:5px}.content-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:15px;margin-bottom:16px}.panel{padding:19px 20px}.panel-heading{display:flex;justify-content:space-between;align-items:start}.panel-heading h2,.methodology h2{font:700 14px Manrope;margin:0 0 5px}.panel-heading p{font-size:10px}.more-btn{border:0;background:#f6f8fb;color:#8490a4;border-radius:6px;padding:6px 9px;letter-spacing:2px;cursor:pointer}.chart-legend{display:flex;justify-content:space-between;margin-top:25px;font-size:9px;color:#78869c}.legend-line{display:inline-block;width:16px;height:2px;background:#5872ee;vertical-align:middle;margin-right:5px}.legend-muted{color:#a3adbc}.chart-wrap{height:188px;margin-top:8px}.chart-wrap canvas{width:100%;height:100%}.chart-bottom{display:flex;justify-content:space-between;color:#a0a9b7;font-size:9px;margin-top:4px}.sparkle{color:#6e7fea;background:#f0f2ff;border-radius:7px;padding:7px}.insight{display:flex;gap:11px;margin-top:22px}.insight-symbol{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;font-weight:700}.insight-symbol.amber{background:#fff4e6;color:#d9933c}.insight-symbol.blue{background:#edf2ff;color:#5873dc}.insight-symbol.green{background:#e8f7f0;color:#199a70}.insight strong{font-size:10px}.insight p{font-size:9px;color:#8793a5;line-height:1.5;margin:4px 0 0}.text-btn{border:0;background:none;color:#526bd5;font:700 10px 'DM Sans';padding:0;margin-top:20px;cursor:pointer}.text-btn span{font-size:15px;margin-left:5px}.route-panel,.records-panel{margin-bottom:16px}.outline-btn{border:1px solid #e4e9f1;background:#fff;color:#65738a;padding:7px 10px;border-radius:6px;font:600 9px 'DM Sans';cursor:pointer}.outline-btn:hover{border-color:#8194ed;color:#4c63ce}.table-scroll{overflow-x:auto;margin-top:18px}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;font-size:8px;letter-spacing:1px;color:#a0aabb;font-weight:700;padding:0 12px 11px;border-bottom:1px solid #edf0f5}td{font-size:10px;padding:13px 12px;border-bottom:1px solid #f0f2f6;color:#647188}tbody tr:last-child td{border-bottom:0}.route-name{font-weight:700;color:#27344b}.route-code{display:block;color:#9aa4b3;font-size:9px;margin-top:3px}.fare{font-weight:700;color:#29364c}.change-up{color:#d47c45;font-weight:700}.change-down{color:#159b72;font-weight:700}.status{padding:4px 7px;border-radius:5px;font-size:8px;font-weight:700;background:#fff5e9;color:#c7853e}.status.stable{background:#eaf7f1;color:#21966e}.source-tag{background:#f0f3fa;color:#74829a;border-radius:4px;padding:4px 6px;font-size:8px}.methodology{margin-top:27px;background:#172542;border-radius:12px;padding:25px 27px;color:#fff;display:grid;grid-template-columns: .85fr 1.6fr;gap:35px}.methodology .eyebrow{color:#91a5ff}.methodology h2{font-size:18px;line-height:1.4;margin-bottom:9px}.methodology p{font-size:10px;line-height:1.7;color:#aab7d0;max-width:270px}.method-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.method-steps div{border-left:1px solid #3a4968;padding-left:12px;display:flex;flex-direction:column;gap:8px}.method-steps b{color:#91a5ff;font:700 10px Manrope}.method-steps strong{font-size:10px}.method-steps span{font-size:9px;line-height:1.6;color:#aab7d0}footer{display:flex;justify-content:space-between;color:#a1aaba;font-size:9px;padding:20px 2px}.menu-btn{display:none;border:0;background:none;font-size:18px;color:#52617a}.toast{position:fixed;bottom:22px;right:25px;background:#182640;color:#fff;padding:11px 15px;border-radius:8px;font-size:11px;box-shadow:0 8px 25px #13203b30;opacity:0;transform:translateY(8px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
-@media(max-width:1100px){.page-wrap{padding:28px 25px}.topbar{padding:0 25px}.stats-grid{grid-template-columns:repeat(2,1fr)}.methodology{grid-template-columns:1fr}.method-steps{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-btn{display:block}.topbar{height:58px;padding:0 17px}.page-wrap{padding:24px 16px}.page-heading{align-items:start;gap:12px}.page-heading h1{font-size:22px}.heading-date{display:none}.content-grid{grid-template-columns:1fr}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-value{font-size:22px}.filter-row{align-items:start;gap:10px;flex-direction:column}.filters{width:100%}.filters label{flex:1}.filters select{min-width:0;width:100%}.methodology{padding:21px 18px}.method-steps{grid-template-columns:repeat(2,1fr);row-gap:20px}.chart-wrap{height:170px}footer{gap:8px;flex-direction:column}.notice{align-items:flex-start}.top-actions{gap:8px}}
-@media(max-width:390px){.stats-grid{grid-template-columns:1fr 1fr}.stat-top{font-size:9px}.stat-foot{font-size:8px}.panel{padding:15px 13px}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AeroIndex India - airfare price monitoring and CPI analytics prototype." />
+  <title>AeroIndex India | Airfare Price Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#"><span class="brand-mark">A</span><span>AeroIndex<small>INDIA</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav>
+      <a class="nav-link active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-link" href="#routes"><span>⌁</span> Route analytics</a>
+      <a class="nav-link" href="#trends"><span>↗</span> Price trends</a>
+      <a class="nav-link" href="#data"><span>▤</span> Fare records</a>
+    </nav>
+    <div class="side-label tools-label">TOOLS</div>
+    <nav>
+      <a class="nav-link" href="#methodology"><span>∑</span> Index methodology</a>
+      <a class="nav-link" href="#about"><span>ⓘ</span> About the project</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="status-dot"></div>
+      <div><strong>Prototype environment</strong><small>Collected fare dataset</small></div>
+    </div>
+  </aside>
 
-/* Filters, status popover, modal */
-.trend.down{color:#c0603a;background:#fff0e9}
-.filter-row{gap:12px;flex-wrap:wrap}.filters{flex-wrap:wrap}
-.status-wrap{position:relative}button.live-pill{border:0;cursor:pointer;font-family:inherit}
-.status-pop{position:absolute;right:0;top:calc(100% + 9px);width:250px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #13203b22;padding:14px;z-index:4;font-size:11px}
-.status-pop dl{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 0}.status-pop dt{color:var(--muted)}.status-pop dd{margin:0;font-weight:700;text-align:right}
-.clickable{cursor:pointer}.clickable:hover{background:#f8f9fe}
-.modal{border:0;border-radius:12px;padding:20px;width:min(480px,calc(100vw - 28px));max-height:85vh;color:var(--ink);font-size:12px}
-.modal::backdrop{background:#101c3580}
-.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{font:700 15px Manrope,sans-serif;margin:0}
-.modal-head button{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted)}
-.modal table td{font-size:11px;padding:9px 6px}.modal td+td{text-align:right}.modal th{padding:0 6px 8px}.modal th+th{text-align:right}
-.formula{background:#eef3ff;border-radius:8px;padding:14px;text-align:center;font:600 14px Manrope,sans-serif;line-height:1.9}
-@media(max-width:760px){.filters{display:grid;grid-template-columns:1fr 1fr}.filters label{flex-direction:column;align-items:stretch;gap:4px;min-width:0}.breadcrumb{display:none}.status-pop{width:min(250px,calc(100vw - 70px))}.modal{padding:16px}}
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div class="breadcrumb">India <span>/</span> Airfare intelligence</div>
+      <div class="top-actions"><div class="status-wrap"><button class="live-pill" id="statusPill" aria-expanded="false" aria-controls="statusPop"><i></i> FARE DATA ▾</button><div class="status-pop" id="statusPop" hidden><strong>Data pipeline (simulated)</strong><dl><dt>Last snapshot</dt><dd>06:00 AM IST</dd><dt>Scrape success rate</dt><dd>98.4%</dd><dt>Outliers filtered</dt><dd>14 records via IQR</dd><dt>Base period</dt><dd>2024 = 100</dd></dl></div></div><div class="avatar">AI</div></div>
+    </header>
+
+    <section class="page-wrap" id="overview">
+      <div class="page-heading">
+        <div><div class="eyebrow">CONSUMER PRICE INTELLIGENCE</div><h1>Airfare price overview</h1><p>Monitor domestic airfare movements across India's key aviation routes.</p></div>
+        <div class="heading-date"><span>REPORTING PERIOD</span><strong id="todayLabel">December 2026</strong></div>
+      </div>
+
+      <div class="notice"><span class="notice-icon">i</span><div><strong>Prototype using collected fares</strong><p>Fares come from Google Flights through SerpApi. Route weights are placeholders. This is not an official CPI measure.</p></div><button id="dismissNotice" aria-label="Dismiss notice">×</button></div>
+
+      <div class="filter-row">
+        <div class="filter-title">Dashboard snapshot</div>
+        <div class="filters">
+          <label>Period <select id="periodSelect"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select></label>
+          <label>Route <select id="routeSelect"><option value="all">All routes</option></select></label>
+          <label>Airline <select id="airlineSelect"><option value="all">All airlines</option><option>IndiGo</option><option>Air India</option><option>Akasa Air</option><option>SpiceJet</option></select></label>
+          <label>Booking window <select id="windowSelect"><option value="all">All windows</option><option value="1">T+1 (Last minute)</option><option value="7">T+7 (Short notice)</option><option value="15">T+15 (Standard)</option><option value="30">T+30 (Early booking)</option></select></label>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-top"><span>Airfare price index</span><span class="stat-icon purple">∑</span></div><div class="stat-value" id="indexValue">118.6</div><div class="stat-foot"><span class="trend up" id="indexTrend"></span><span>over selected period</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Average observed fare</span><span class="stat-icon blue">₹</span></div><div class="stat-value" id="avgFare">₹5,840</div><div class="stat-foot"><span class="trend up" id="fareTrend"></span><span>over selected period</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Routes monitored</span><span class="stat-icon orange">⌁</span></div><div class="stat-value" id="routeCount">5</div><div class="stat-foot"><span class="neutral" id="routeShare"></span><span>tracked routes</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Fare observations</span><span class="stat-icon green">▤</span></div><div class="stat-value" id="recordCount">1,248</div><div class="stat-foot"><span class="neutral" id="recordShare"></span><span>fare records</span></div></article>
+      </div>
+
+      <div class="content-grid" id="trends">
+        <section class="panel chart-panel">
+          <div class="panel-heading"><div><h2>Airfare index movement</h2><p id="chartSub"></p></div><button class="more-btn" id="chartInfo" title="About this chart">•••</button></div>
+          <div class="chart-legend"><span><i class="legend-line"></i> Airfare index</span><span class="legend-muted">Index points</span></div>
+          <div class="chart-wrap"><canvas id="indexChart" aria-label="Airfare index trend chart"></canvas></div>
+          <div class="chart-bottom" id="chartDates"></div>
+        </section>
+        <section class="panel insight-panel">
+          <div class="panel-heading"><div><h2>Quick insights</h2><p>Highlights from collected fares</p></div><span class="sparkle">✦</span></div>
+          <div class="insight"><div class="insight-symbol amber">↗</div><div><strong id="insightTitle"></strong><p id="insightIndex"></p></div></div>
+          <div class="insight"><div class="insight-symbol blue">⌁</div><div><strong>Highest average fare</strong><p id="insightFare"></p></div></div>
+          <div class="insight"><div class="insight-symbol green">✓</div><div><strong>Comparable records matter</strong><p>Consistent travel dates, fare types and booking windows improve analysis.</p></div></div>
+          <button class="text-btn" id="methodBtn">Explore index methodology <span>→</span></button>
+        </section>
+      </div>
+
+      <section class="panel route-panel" id="routes">
+        <div class="panel-heading"><div><h2>Route performance</h2><p>Average collected fares across selected domestic routes</p></div><button class="outline-btn" id="exportRoutes">↓ Export CSV</button></div>
+        <div class="table-scroll"><table><thead><tr><th>ROUTE</th><th>AIRLINE COVERAGE</th><th>AVG. FARE</th><th>INDEX</th><th>CHANGE</th><th>STATUS</th></tr></thead><tbody id="routeTable"></tbody></table></div>
+      </section>
+
+      <section class="panel records-panel" id="data">
+        <div class="panel-heading"><div><h2>Recent fare observations</h2><p>Latest collection</p></div><button class="outline-btn" id="exportRecords">↓ Export CSV</button></div>
+        <div class="table-scroll"><table><thead><tr><th>OBSERVATION DATE</th><th>AIRLINE</th><th>ROUTE</th><th>TRAVEL DATE</th><th>OBSERVED FARE</th><th>SOURCE TYPE</th></tr></thead><tbody id="recordTable"></tbody></table></div>
+      </section>
+
+      <section class="methodology" id="methodology">
+        <div><div class="eyebrow">HOW IT WORKS</div><h2>From fare observations to an index</h2><p>A consistent statistical workflow turns individual ticket observations into a comparable measure of airfare movement.</p></div>
+        <div class="method-steps"><div><b>01</b><strong>Collect</strong><span>Gather permitted fare observations with route, date, airline and fare attributes.</span></div><div><b>02</b><strong>Normalize</strong><span>Validate records and make fare components and booking conditions comparable.</span></div><div><b>03</b><strong>Weight & compare</strong><span>Apply a documented route basket and suitable statistical weights.</span></div><div><b>04</b><strong>Publish insights</strong><span>Track movements over time with transparent methodology and metadata.</span></div></div>
+      </section>
+      <footer id="about"><span>© 2026 AeroIndex India · SIH26056 prototype</span><span>Built for airfare price intelligence · Not an official government index</span></footer>
+    </section>
+  </main>
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" aria-label="Close">×</button></div><div id="modalBody"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
