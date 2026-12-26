@@ -35,7 +35,7 @@
     <header class="topbar">
       <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
       <div class="breadcrumb">India <span>/</span> Airfare intelligence</div>
-      <div class="top-actions"><span class="live-pill"><i></i> DEMO DATA</span><div class="avatar">AI</div></div>
+      <div class="top-actions"><div class="status-wrap"><button class="live-pill" id="statusPill" aria-expanded="false" aria-controls="statusPop"><i></i> DEMO DATA ▾</button><div class="status-pop" id="statusPop" hidden><strong>Data pipeline (simulated)</strong><dl><dt>Last snapshot</dt><dd>06:00 AM IST</dd><dt>Scrape success rate</dt><dd>98.4%</dd><dt>Outliers filtered</dt><dd>14 records via IQR</dd><dt>Base period</dt><dd>2024 = 100</dd></dl></div></div><div class="avatar">AI</div></div>
     </header>
 
     <section class="page-wrap" id="overview">
@@ -50,28 +50,30 @@
         <div class="filter-title">Dashboard snapshot</div>
         <div class="filters">
           <label>Period <select id="periodSelect"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select></label>
-          <label>Route <select id="routeSelect"><option value="all">All routes</option><option value="MAA-DEL">Chennai → Delhi</option><option value="BOM-BLR">Mumbai → Bengaluru</option><option value="DEL-CCU">Delhi → Kolkata</option><option value="BLR-HYD">Bengaluru → Hyderabad</option><option value="MAA-BOM">Chennai → Mumbai</option></select></label>
+          <label>Route <select id="routeSelect"><option value="all">All routes</option></select></label>
+          <label>Airline <select id="airlineSelect"><option value="all">All airlines</option><option>IndiGo</option><option>Air India</option><option>Akasa Air</option><option>SpiceJet</option></select></label>
+          <label>Booking window <select id="windowSelect"><option value="all">All windows</option><option value="1">T+1 (Last minute)</option><option value="7">T+7 (Short notice)</option><option value="15">T+15 (Standard)</option><option value="30">T+30 (Early booking)</option></select></label>
         </div>
       </div>
 
       <div class="stats-grid">
-        <article class="stat-card"><div class="stat-top"><span>Airfare price index</span><span class="stat-icon purple">∑</span></div><div class="stat-value" id="indexValue">118.6</div><div class="stat-foot"><span class="trend up">↗ 4.2%</span><span>vs. base period (100)</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Average observed fare</span><span class="stat-icon blue">₹</span></div><div class="stat-value" id="avgFare">₹5,840</div><div class="stat-foot"><span class="trend up">↗ 3.8%</span><span>illustrative movement</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Routes monitored</span><span class="stat-icon orange">⌁</span></div><div class="stat-value" id="routeCount">5</div><div class="stat-foot"><span class="neutral">Domestic network</span><span>sample routes</span></div></article>
-        <article class="stat-card"><div class="stat-top"><span>Fare observations</span><span class="stat-icon green">▤</span></div><div class="stat-value" id="recordCount">1,248</div><div class="stat-foot"><span class="neutral">Structured records</span><span>demo dataset</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Airfare price index</span><span class="stat-icon purple">∑</span></div><div class="stat-value" id="indexValue">118.6</div><div class="stat-foot"><span class="trend up" id="indexTrend"></span><span>over selected period</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Average observed fare</span><span class="stat-icon blue">₹</span></div><div class="stat-value" id="avgFare">₹5,840</div><div class="stat-foot"><span class="trend up" id="fareTrend"></span><span>over selected period</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Routes monitored</span><span class="stat-icon orange">⌁</span></div><div class="stat-value" id="routeCount">5</div><div class="stat-foot"><span class="neutral" id="routeShare"></span><span>sample routes</span></div></article>
+        <article class="stat-card"><div class="stat-top"><span>Fare observations</span><span class="stat-icon green">▤</span></div><div class="stat-value" id="recordCount">1,248</div><div class="stat-foot"><span class="neutral" id="recordShare"></span><span>demo dataset</span></div></article>
       </div>
 
       <div class="content-grid" id="trends">
         <section class="panel chart-panel">
-          <div class="panel-heading"><div><h2>Airfare index movement</h2><p>Illustrative index trend · Base period = 100</p></div><button class="more-btn" id="chartInfo" title="About this chart">•••</button></div>
+          <div class="panel-heading"><div><h2>Airfare index movement</h2><p id="chartSub"></p></div><button class="more-btn" id="chartInfo" title="About this chart">•••</button></div>
           <div class="chart-legend"><span><i class="legend-line"></i> Airfare index</span><span class="legend-muted">Index points</span></div>
           <div class="chart-wrap"><canvas id="indexChart" aria-label="Airfare index trend chart"></canvas></div>
-          <div class="chart-bottom"><span>01 Dec</span><span>10 Dec</span><span>20 Dec</span><span>30 Dec</span></div>
+          <div class="chart-bottom" id="chartDates"></div>
         </section>
         <section class="panel insight-panel">
           <div class="panel-heading"><div><h2>Quick insights</h2><p>Highlights from the sample data</p></div><span class="sparkle">✦</span></div>
-          <div class="insight"><div class="insight-symbol amber">↗</div><div><strong>Prices trending upward</strong><p>The sample index is 18.6 points above its base-period level.</p></div></div>
-          <div class="insight"><div class="insight-symbol blue">⌁</div><div><strong>Highest sample fare</strong><p>Chennai → Delhi currently has the highest average observed fare.</p></div></div>
+          <div class="insight"><div class="insight-symbol amber">↗</div><div><strong id="insightTitle"></strong><p id="insightIndex"></p></div></div>
+          <div class="insight"><div class="insight-symbol blue">⌁</div><div><strong>Highest sample fare</strong><p id="insightFare"></p></div></div>
           <div class="insight"><div class="insight-symbol green">✓</div><div><strong>Comparable records matter</strong><p>Consistent travel dates, fare types and booking windows improve analysis.</p></div></div>
           <button class="text-btn" id="methodBtn">Explore index methodology <span>→</span></button>
         </section>
@@ -84,7 +86,7 @@
 
       <section class="panel records-panel" id="data">
         <div class="panel-heading"><div><h2>Recent fare observations</h2><p>Example records used in this prototype</p></div><button class="outline-btn" id="exportRecords">↓ Export CSV</button></div>
-        <div class="table-scroll"><table><thead><tr><th>OBSERVATION DATE</th><th>AIRLINE</th><th>ROUTE</th><th>TRAVEL DATE</th><th>OBSERVED FARE</th><th>SOURCE TYPE</th></tr></thead><tbody id="recordTable"></tbody></table></div>
+        <div class="table-scroll"><table><thead><tr><th>OBSERVATION DATE</th><th>AIRLINE</th><th>ROUTE</th><th>TRAVEL DATE</th><th>OBSERVED FARE</th><th>SOURCE TYPE</th><th>FARE SPLIT</th></tr></thead><tbody id="recordTable"></tbody></table></div>
       </section>
 
       <section class="methodology" id="methodology">
@@ -94,6 +96,7 @@
       <footer id="about"><span>© 2026 AeroIndex India · SIH26056 prototype</span><span>Built for airfare price intelligence · Not an official government index</span></footer>
     </section>
   </main>
+  <dialog class="modal" id="modal" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" aria-label="Close">×</button></div><div id="modalBody"></div></dialog>
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
 </body>
